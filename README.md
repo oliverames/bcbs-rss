@@ -12,7 +12,7 @@
 
 ---
 
-> **Archived.** I'm not working on this project anymore.
+> **Archived.** The script does what I made it to do, and I'm not adding to it anymore.
 
 BCBS VT RSS is a small Node.js script that turns the Be Well VT blog into a feed you can follow in a feed reader. It reads every page of the blog archive, fetches each article's title, date, categories, header image and body, and writes them to an RSS 2.0 file that GitHub Actions can publish to GitHub Pages.
 
