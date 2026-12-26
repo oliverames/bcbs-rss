@@ -1,46 +1,60 @@
 <h1 align="center">BCBS VT RSS</h1>
 
 <p align="center">
-  <strong>Full-text RSS feed for the Blue Cross Blue Shield of Vermont Be Well VT blog, auto-published to GitHub Pages</strong>
+  <strong>A full-text RSS feed for the Blue Cross Blue Shield of Vermont Be Well VT blog, published to GitHub Pages</strong>
 </p>
 
 <p align="center">
   <code>RSS 2.0</code> &bull;
   <code>GitHub Pages</code> &bull;
-  <code>weekly refresh</code>
+  <code>full articles</code>
 </p>
 
 ---
 
-The Be Well VT blog has no RSS feed. This project crawls every page of the archive, fetches each article's full content (title, date, categories, hero image, and body HTML), and produces a standards-compliant RSS 2.0 feed published automatically to GitHub Pages — making the blog subscribable from any feed reader or automatable with RSS-aware tooling.
+> **Archived.** I'm not working on this project anymore.
 
-## Why This Exists
+BCBS VT RSS is a small Node.js script that turns the Be Well VT blog into a feed you can follow in a feed reader. It reads every page of the blog archive, fetches each article's title, date, categories, header image and body, and writes them to an RSS 2.0 file that GitHub Actions can publish to GitHub Pages.
 
-BCBS Vermont's blog covers benefits updates, wellness content, and community stories — useful signal if you work in the healthcare or marketing space. Without an RSS feed, tracking it requires remembering to check the site manually. This project fixes that: a weekly GitHub Actions schedule keeps the feed current, and the full-text output means you get the complete article in your reader, not just a teaser.
+## Why this exists
 
-## Quick Start
+The Be Well VT blog has no RSS feed, so keeping up with its benefits updates, wellness posts and community stories means remembering to check the site. This feed carries the complete article, so you can read it in your feed reader or use it in other RSS tools.
+
+## Quick start
+
+You need Node.js 20.11 or newer.
 
 ```bash
 npm install
 npm run generate
 ```
 
-The generated feed is written to `site/feed.rss`. Serve `site/` locally to verify, or push to GitHub and enable Pages on the `site/` directory.
+The script writes the feed to `site/feed.rss`. Serve `site/` locally to check it, and run the tests with `npm test`.
 
-## Environment Variables
+## Environment variables
 
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `RSS_OUTPUT_PATH` | `site/feed.rss` | Custom output path for the generated file |
-| `RSS_CONCURRENCY` | — | Number of concurrent fetches while crawling |
-| `RSS_TIMEOUT_MS` | — | Request timeout in milliseconds |
-| `FEED_URL` | — | Public URL for the feed (enables Atom self-link) |
-| `SITE_URL` | — | Public base URL (enables channel artwork via `site/feed-logo.jpg`) |
+| `RSS_CONCURRENCY` | `5` | Number of concurrent fetches while crawling |
+| `RSS_TIMEOUT_MS` | `15000` | Request timeout in milliseconds |
+| `FEED_TOKEN` | none | Private folder name under `site/` for the feed, so only people with the full URL can find it |
+| `FEED_URL` | none | Public URL for the feed (adds the Atom self-link) |
+| `SITE_URL` | none | Public base URL (adds channel artwork from `site/feed-logo.jpg`) |
 
 ```bash
-FEED_URL="https://oliverames.github.io/bcbs-rss/feed.rss" npm run generate
+FEED_URL="https://example.github.io/bcbs-rss/feed.rss" npm run generate
 ```
 
-## Automation
+## Publishing
 
-A GitHub Actions workflow at `.github/workflows/refresh-feed.yml` publishes `site/` to GitHub Pages on pushes to `main`, manual runs, and a weekly refresh schedule. Once the repo is live and Pages is enabled, the feed stays current without manual intervention.
+The workflow in `.github/workflows/refresh-feed.yml` runs the tests, generates the feed and publishes `site/` to GitHub Pages. It's set to run on pushes to `main`, on manual runs and on a weekly schedule. It reads `FEED_TOKEN` from a repository secret and publishes the feed under that private path, so you need the full URL to subscribe.
+
+---
+
+<p align="center">
+  <sub>
+    Built by <a href="https://ames.consulting">Oliver Ames</a> in Vermont
+    &bull; <a href="https://github.com/oliverames">GitHub</a>
+  </sub>
+</p>
